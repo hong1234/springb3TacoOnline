@@ -54,4 +54,15 @@ public class IngredientService {
               .filter(x -> x.getIngredientType().equals(type))
               .collect(Collectors.toList());
     }
+
+    public Ingredient newIngredient() throws ServiceException {
+        Ingredient ing = new Ingredient();
+        ing.setMark("THIT");
+        ing.setName("Thit lon");
+        ing.setIngredientType(IngredientType.valueOf("PROTEIN"));
+        ing = ingredientRepository.save(ing);
+        return ing;
+    }
+
+
 }

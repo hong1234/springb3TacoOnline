@@ -50,7 +50,7 @@ public class Order implements Serializable {
   // @NotBlank(message="Zip code is required")
   // private String deliveryZip;
 
-  @CreditCardNumber(message="Not a valid credit card number")
+  // @CreditCardNumber(message="Not a valid credit card number")
   private String ccNumber;
 
   // private Date placedAt;
@@ -65,15 +65,20 @@ public class Order implements Serializable {
   // @ManyToMany(targetEntity=Taco.class)
   // private List<Taco> tacos = new ArrayList<>();
 
-  // @OneToMany(cascade = CascadeType.ALL, mappedBy = "author", orphanRemoval = true)
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "order")
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "order", orphanRemoval = true)
   private List<Taco> tacos = new ArrayList<>();
 
   // @ManyToOne
-  // private User user;
+  // private User user; 
 
-  public void addTaco(Taco design) {
-    this.tacos.add(design);
+  public void addTaco(Taco taco) {
+    taco.setOrder(this); 
+    this.tacos.add(taco);
+  }
+
+  public void removeTaco(Taco taco) {
+    // taco.setOrder(null); // ??
+    this.tacos.remove(taco);
   }
 
   @PrePersist

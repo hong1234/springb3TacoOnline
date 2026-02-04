@@ -27,30 +27,40 @@ public class TacoService {
     }
 
     public Taco designTaco(TacoDTO dto) throws ServiceException {
+        int[] ingredients = dto.getIngredients();
         Order order = orderRepository.findById(1).get();
-        // Taco taco = new Taco();
-        // taco.setName(dto.getName());
-
-        // Ingredient ing = new Ingredient();
-        // ing.setMark("THIT");
-        // ing.setName("Thit lon");
-        // ing.setIngredientType(IngredientType.valueOf("PROTEIN"));
-        // ing = ingredientRepository.save(ing);
-
-        // taco.getIngredients().add(ing);
-        // taco = tacoRepository.save(taco);
-        // return taco;
 
         Taco taco = new Taco();
         taco.setName(dto.getName());
         taco.setOrder(order);
-
-        int[] ingredients = dto.getIngredients();
         for (int i = 0; i < ingredients.length; i++){
-            taco.getIngredients().add(ingredientRepository.findById(ingredients[i]).get());
+            // taco.getIngredients().add(ingredientRepository.findById(ingredients[i]).get());
+            taco.addIngredient(ingredientRepository.findById(ingredients[i]).get());
         }
         
-        taco = tacoRepository.save(taco);
-        return taco;
+        return tacoRepository.save(taco);
+        // return taco;
+    }
+
+    public Order designTaco2(TacoDTO dto) throws ServiceException {
+        int[] ingredients = dto.getIngredients();
+        Order order = orderRepository.findById(1).get();
+        // Optional<Order> optionalOrder = orderRepository.findById(1);
+        // if (optionalOrder.isPresent()) {
+        //     Order order = optionalOrder.get();
+        // }
+
+        Taco taco = new Taco();
+        taco.setName(dto.getName());
+        for (int i = 0; i < ingredients.length; i++){
+            // taco.getIngredients().add(ingredientRepository.findById(ingredients[i]).get());
+            taco.addIngredient(ingredientRepository.findById(ingredients[i]).get());
+        }
+
+        // taco.setOrder(order);
+        order.addTaco(taco);
+
+        return orderRepository.save(order);
+        // return order;
     }
 }

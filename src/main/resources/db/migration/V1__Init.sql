@@ -21,6 +21,7 @@ CREATE TABLE taco (
   name VARCHAR(50) NOT NULL,
   created_at timestamp NOT NULL,
   order_id INT NOT NULL,
+  -- order_id INT,
   CONSTRAINT fk_orders FOREIGN KEY (order_id) REFERENCES orders(id)
 );
 
