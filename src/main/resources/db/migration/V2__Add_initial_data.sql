@@ -4,10 +4,13 @@
 -- delete from taco;
 -- delete from order; 
 
-insert into orders (delivery_name, delivery_street, delivery_city, cc_number, placed_at) 
-values ('Hong Le', 'Green Str.5', '81737 Munich', 'RAA556677', '2026-02-04 20:00:44');
-insert into orders (delivery_name, delivery_street, delivery_city, cc_number, placed_at) 
-values ('Muster Man', 'Hansa Str.5', '80636 Munich', 'RA556677', '2026-01-30 10:00:56');
+-- insert into cart (uuid, placed_at) 
+-- values ('510a0d7e-8e83-4193-b483-e27e09ddc34d', '2026-02-04 20:00:44'); 
+
+-- insert into orders (delivery_name, delivery_street, delivery_city, cc_number, placed_at) 
+-- values ('Hong Le', 'Green Str.5', '81737 Munich', 'RAA556677', '2026-02-04 20:00:44');
+-- insert into orders (delivery_name, delivery_street, delivery_city, cc_number, placed_at) 
+-- values ('Muster Man', 'Hansa Str.5', '80636 Munich', 'RA556677', '2026-01-30 10:00:56');
 
 insert into ingredient (mark, name, ingredient_type) values ('FLTO', 'Flour Tortilla', 'WRAP');
 insert into ingredient (mark, name, ingredient_type) values ('COTO', 'Corn Tortilla', 'WRAP');

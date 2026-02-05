@@ -7,10 +7,16 @@ import jakarta.validation.constraints.*;
 
 @Data
 public class TacoDTO {
+    
+    @NotBlank(message = "uuid is required.")
+    private String uuid;  // cart id
+
     @NotBlank(message = "name is required.")
     private String name; 
 
     private int[] ingredients;
+
+    private int qty;
 
     // @NotBlank(message = "description is required.")
     // private String description;

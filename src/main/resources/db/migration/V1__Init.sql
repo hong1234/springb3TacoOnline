@@ -1,7 +1,14 @@
 DROP TABLE taco_ingredient IF EXISTS;
 DROP TABLE ingredient IF EXISTS;
 DROP TABLE taco IF EXISTS;
+DROP TABLE cart IF EXISTS;
 DROP TABLE orders IF EXISTS;
+
+CREATE TABLE cart (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  uuid VARCHAR(50) NOT NULL,
+  placed_at timestamp NOT NULL
+);
 
 CREATE TABLE orders (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -20,9 +27,11 @@ CREATE TABLE taco (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(50) NOT NULL,
   created_at timestamp NOT NULL,
-  order_id INT NOT NULL,
-  -- order_id INT,
-  CONSTRAINT fk_orders FOREIGN KEY (order_id) REFERENCES orders(id)
+  qty INT NOT NULL,
+  cart_id INT NOT NULL,
+  CONSTRAINT fk_cart FOREIGN KEY (cart_id) REFERENCES cart(id)
+  -- order_id INT NOT NULL,
+  -- CONSTRAINT fk_orders FOREIGN KEY (order_id) REFERENCES orders(id)
 );
 
 CREATE TABLE ingredient (

@@ -65,21 +65,21 @@ public class Order implements Serializable {
   // @ManyToMany(targetEntity=Taco.class)
   // private List<Taco> tacos = new ArrayList<>();
 
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "order", orphanRemoval = true)
-  private List<Taco> tacos = new ArrayList<>();
+  // @OneToMany(cascade = CascadeType.ALL, mappedBy = "order", orphanRemoval = true)
+  // private List<Taco> tacos = new ArrayList<>();
 
   // @ManyToOne
   // private User user; 
 
-  public void addTaco(Taco taco) {
-    taco.setOrder(this); 
-    this.tacos.add(taco);
-  }
+  // public void addTaco(Taco taco) {
+  //   taco.setOrder(this); 
+  //   this.tacos.add(taco);
+  // }
 
-  public void removeTaco(Taco taco) {
-    // taco.setOrder(null); // ??
-    this.tacos.remove(taco);
-  }
+  // public void removeTaco(Taco taco) {
+  //   // taco.setOrder(null); // ??
+  //   this.tacos.remove(taco);
+  // }
 
   @PrePersist
   void placedAt() {

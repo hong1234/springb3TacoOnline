@@ -44,6 +44,8 @@ public class Taco {
   // private Date createdAt;
   private LocalDateTime createdAt; //  = LocalDateTime.now();
 
+  private Integer qty;
+
   // @ManyToMany(targetEntity=Ingredient.class)
   // @Size(min=1, message="You must choose at least 1 ingredient")
   // private List<Ingredient> ingredients;
@@ -57,10 +59,15 @@ public class Taco {
   private Set<Ingredient> ingredients = new HashSet<>();
   // private List<Ingredient> ingredients = new ArrayList<>();
 
+  // @JsonIgnore
+  // @ManyToOne(fetch = FetchType.LAZY)
+  // @JoinColumn(name = "order_id")
+  // private Order order;
+
   @JsonIgnore
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "order_id")
-  private Order order;
+  @JoinColumn(name = "cart_id")
+  private Cart cart;
 
   public Taco() {
     // No initialization logic 
