@@ -25,12 +25,7 @@ public class TacoController {
     }
 
     // @PostMapping("/design")
-    // public Taco designTaco(@RequestBody TacoDTO dto) throws ServiceException {
-    //     return tacoService.designTaco(dto);
+    // public Cart newTaco(@RequestBody TacoDTO dto) throws ServiceException {
+    //     return tacoService.newTaco(dto);
     // }
-
-    @PostMapping("/design")
-    public Cart designTaco(@RequestBody TacoDTO dto) throws ServiceException {
-        return tacoService.designTaco3(dto);
-    }
 }

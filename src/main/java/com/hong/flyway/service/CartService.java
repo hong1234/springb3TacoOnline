@@ -1,14 +1,9 @@
 package com.hong.flyway.service;
 
-// import java.util.UUID;
 import java.util.List;
-
-import lombok.RequiredArgsConstructor;
-
 import org.springframework.stereotype.Service;
-// import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
-
+import lombok.RequiredArgsConstructor;
 import com.hong.flyway.repository.*;
 import com.hong.flyway.domain.*;
 
@@ -18,6 +13,7 @@ import com.hong.flyway.domain.*;
 public class CartService {
 
     private final CartRepository cartRepository;
+    private final IngredientRepository ingredientRepository;
 
     public Cart getCart(Integer cartId) throws ServiceException {
         Cart cart = cartRepository.findById(cartId).get(); 
@@ -28,6 +24,21 @@ public class CartService {
         return getCartByUUID(uuId); 
     }
 
+    public Cart addTaco(TacoDTO dto) throws ServiceException {
+        int[] ingredients = dto.getIngredients();
+        
+        Taco taco = new Taco();
+        taco.setName(dto.getName());
+        taco.setQty(dto.getQty());
+        for (int i = 0; i < ingredients.length; i++){
+            taco.addIngredient(ingredientRepository.findById(ingredients[i]).get());
+        }
+
+        Cart cart = getCartByUUID(dto.getUuid());
+        cart.addTaco(taco);
+        return cartRepository.save(cart);
+    }
+
     public Cart getCartByUUID(String uuId) {
         Cart cart = cartRepository.findByUuid(uuId).orElse(new Cart());
         if (cart.getId()==null) {
@@ -36,4 +47,16 @@ public class CartService {
         }
         return cart;
     }
+
+    // public Cart getCartByUUID(String uuId) {
+    //     Optional<Cart> optionalCart = cartRepository.findById(1);
+    //     if (optionalCart.isPresent()) {
+    //         return optionalCart.get(); 
+    //     } else {
+    //         Cart cart = new Cart();
+    //         cart.setUuid(uuId);
+    //         return cartRepository.save(cart);
+    //     }
+    // }
+
 }

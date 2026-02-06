@@ -28,4 +28,9 @@ public class CartController {
     public Cart getCartByUuid(@PathVariable String uuId) throws ServiceException {
         return cartService.getCartByUuid(uuId); 
     }
+
+    @PostMapping("/addtaco")
+    public Cart addTaco(@RequestBody TacoDTO dto) throws ServiceException {
+        return cartService.addTaco(dto);
+    }
 }
