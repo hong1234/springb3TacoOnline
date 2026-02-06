@@ -6,34 +6,27 @@ import java.util.ArrayList;
 
 import java.util.Date;
 import java.time.LocalDateTime;
+import java.math.BigDecimal;
 
-import lombok.Data;
-
-// import jakarta.persistence.Entity;
-// import jakarta.persistence.GeneratedValue;
-// import jakarta.persistence.GenerationType;
-// import jakarta.persistence.Id;
-// import jakarta.persistence.ManyToMany;
-// import jakarta.persistence.ManyToOne;
-// import jakarta.persistence.OneToMany;
-// import jakarta.persistence.PrePersist;
-// import jakarta.persistence.Table;
 import jakarta.persistence.*;
-
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
-import org.hibernate.validator.constraints.CreditCardNumber;
+import org.hibernate.validator.constraints.CreditCardNumber; 
+import lombok.Data;
 
 
 @Data
 @Entity
 @Table(name="orders")
 public class Order implements Serializable {
-  // private static final long serialVersionUID = 1L;
+  // private static final long serialVersionUID = 1L;    
   @Id
   @GeneratedValue(strategy=GenerationType.IDENTITY)
   private Integer id;
+
+  // @NotBlank(message="Delivery name is required")
+  private String uuid;
 
   @NotBlank(message="Delivery name is required")
   private String deliveryName;
@@ -44,7 +37,7 @@ public class Order implements Serializable {
   @NotBlank(message="City is required")
   private String deliveryCity;
 
-  // @NotBlank(message="State is required")
+  // @NotBlank(message="State is required") 
   // private String deliveryState;
 
   // @NotBlank(message="Zip code is required")
@@ -68,18 +61,34 @@ public class Order implements Serializable {
   // @OneToMany(cascade = CascadeType.ALL, mappedBy = "order", orphanRemoval = true)
   // private List<Taco> tacos = new ArrayList<>();
 
+  @Column(name = "items_price")
+  private BigDecimal itemsPrice;
+
+  @Column(name = "shipment_price")
+  private BigDecimal shipmentPrice;
+
+  @Column(name = "total_price")
+  private BigDecimal totalPrice;
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "order", orphanRemoval = true)
+  private List<Item> items = new ArrayList<>();  // Item == Taco
+
   // @ManyToOne
   // private User user; 
 
-  // public void addTaco(Taco taco) {
-  //   taco.setOrder(this); 
-  //   this.tacos.add(taco);
-  // }
+  public Order() {
+    // No initialization logic
+  }
 
-  // public void removeTaco(Taco taco) {
-  //   // taco.setOrder(null); // ??
-  //   this.tacos.remove(taco);
-  // }
+  public void addItem(Item item) {
+    item.setOrder(this); 
+    this.items.add(item);
+  }
+
+  public void removeItem(Item item) {
+    // taco.setOrder(null); // ??
+    this.items.remove(item);
+  }
 
   @PrePersist
   void placedAt() {

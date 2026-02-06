@@ -25,4 +25,10 @@ public class OrderService {
         Order order = orderRepository.findById(orderId).get(); 
         return order;
     }
+
+    public Order getOrderByUuid(String orderUuid) throws ServiceException {
+        Order order = orderRepository.findByUuid(orderUuid).get(); 
+        return order;
+    }
+
 }

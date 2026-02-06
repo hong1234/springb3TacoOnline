@@ -19,8 +19,13 @@ public class OrderController {
         this.orderService = orderService;
     }
 
-    @GetMapping("/{orderId}")
-    public Order getOrder(@PathVariable Integer orderId) throws ServiceException {
-        return orderService.getOrder(orderId); 
+    // @GetMapping("/{orderId}")
+    // public Order getOrder(@PathVariable Integer orderId) throws ServiceException {
+    //     return orderService.getOrder(orderId); 
+    // }
+
+    @GetMapping("/{orderUuid}")
+    public Order getOrderByUuid(@PathVariable String orderUuid) throws ServiceException {
+        return orderService.getOrderByUuid(orderUuid); 
     }
 }

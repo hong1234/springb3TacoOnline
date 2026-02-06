@@ -2,6 +2,7 @@ package com.hong.flyway.domain;
 
 import java.util.Date;
 import java.time.LocalDateTime;
+import java.math.BigDecimal;
 
 import java.util.Set;
 import java.util.HashSet;
@@ -39,12 +40,10 @@ public class Taco {
   
   @NotNull
   @Size(min=5, message="Name must be at least 5 characters long")
-  private String name;
-  
-  // private Date createdAt;
-  private LocalDateTime createdAt; //  = LocalDateTime.now();
-
+  private String name; 
+  private BigDecimal unitPrice;
   private Integer qty;
+  private LocalDateTime createdAt; //  = LocalDateTime.now();
 
   // @ManyToMany(targetEntity=Ingredient.class)
   // @Size(min=1, message="You must choose at least 1 ingredient")
@@ -57,7 +56,7 @@ public class Taco {
     inverseJoinColumns=@JoinColumn(name="ingredient_id")
   )
   private Set<Ingredient> ingredients = new HashSet<>();
-  // private List<Ingredient> ingredients = new ArrayList<>();
+  // private List<Ingredient> ingredients = new ArrayList<>(); 
 
   // @JsonIgnore
   // @ManyToOne(fetch = FetchType.LAZY)

@@ -7,7 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import com.hong.flyway.domain.*;
-import com.hong.flyway.service.*;
+import com.hong.flyway.service.*; 
 
 @RestController
 @RequestMapping("/api/v1/cart")
@@ -32,5 +32,15 @@ public class CartController {
     @PostMapping("/addtaco")
     public Cart addTaco(@RequestBody TacoDTO dto) throws ServiceException {
         return cartService.addTaco(dto);
+    }
+
+    // @GetMapping("/{customerId}/checkout")
+    // public Order cartCheckout(@PathVariable String customerId) throws ServiceException {
+    //     return cartService.cartCheckOut(customerId);  
+    // }
+
+    @PostMapping("/checkout")
+    public Order cartCheckout(@RequestBody OrderDTO dto) throws ServiceException {
+        return cartService.cartCheckOut(dto); 
     }
 }

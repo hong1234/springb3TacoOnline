@@ -30,7 +30,7 @@ import org.hibernate.validator.constraints.CreditCardNumber;
 @Entity
 @Table(name="cart")
 public class Cart implements Serializable {
-  // private static final long serialVersionUID = 1L;
+  // private static final long serialVersionUID = 1L; 
   @Id
   @GeneratedValue(strategy=GenerationType.IDENTITY)
   private Integer id;
@@ -45,7 +45,7 @@ public class Cart implements Serializable {
   private List<Taco> tacos = new ArrayList<>();
 
   // @ManyToOne
-  // private User user; 
+  // private User user;  
 
   public Cart() {
     // No initialization logic
